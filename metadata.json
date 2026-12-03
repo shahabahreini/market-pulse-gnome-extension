@@ -1,7 +1,7 @@
 {
   "uuid": "market-pulse@shahabahreini.github.com",
   "name": "Market Pulse",
-  "description": "Live stock and crypto quotes, panel ticker, charts, alerts, and local portfolio P&L. It accesses the local clipboard only after the user selects Copy to write quote or portfolio-export text; it never reads clipboard data, shares it with third parties, or provides clipboard keyboard shortcuts.",
+  "description": "Live stock and crypto quotes in the top bar, with charts, a time-weighted (TWAP) session profile, price alerts and local portfolio P&L. Quotes come from free, keyless providers; portfolio data stays on your machine.\n\nClipboard: the Copy buttons write the selected quote or export text to the clipboard. The extension never reads the clipboard.",
   "shell-version": [
     "46",
     "47",
@@ -10,8 +10,8 @@
     "50"
   ],
   "url": "https://github.com/shahabahreini/market-pulse-gnome-extension",
-  "version": 2,
-  "version-name": "1.0.1",
+  "version": 3,
+  "version-name": "1.2.0",
   "settings-schema": "org.gnome.shell.extensions.market-pulse",
   "gettext-domain": "market-pulse"
 }

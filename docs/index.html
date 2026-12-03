@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Pulse – stock &amp; crypto ticker for the GNOME Shell top bar</title>
+<meta name="description" content="Free GNOME Shell extension (GNOME 46–50) for live stock and crypto quotes in the top bar, with charts, an intraday TWAP and time-at-price profile, price alerts and local portfolio P&amp;L. No API key needed.">
+<link rel="canonical" href="https://shahabahreini.github.io/market-pulse-gnome-extension/">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<meta name="theme-color" content="#1b2631">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Market Pulse">
+<meta property="og:title" content="Market Pulse – stock &amp; crypto ticker for GNOME Shell">
+<meta property="og:description" content="Live quotes in the top bar, charts, an intraday TWAP and time-at-price profile, price alerts and local portfolio P&amp;L.">
+<meta property="og:url" content="https://shahabahreini.github.io/market-pulse-gnome-extension/">
+<meta property="og:image" content="https://shahabahreini.github.io/market-pulse-gnome-extension/images/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Market Pulse expanded card with chart and session profile">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Market Pulse – stock &amp; crypto ticker for GNOME Shell">
+<meta name="twitter:description" content="Live quotes in the top bar, charts, TWAP session profile, alerts and local P&amp;L.">
+<meta name="twitter:image" content="https://shahabahreini.github.io/market-pulse-gnome-extension/images/social-preview.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Market Pulse",
+  "alternateName": "Market Pulse GNOME Shell extension",
+  "description": "GNOME Shell extension showing live stock and cryptocurrency quotes in the top bar, with charts, an intraday time-weighted average price (TWAP) and time-at-price profile, price alerts and local portfolio P&L.",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "GNOME Shell extension",
+  "operatingSystem": "Linux (GNOME Shell 46, 47, 48, 49, 50)",
+  "softwareVersion": "1.2.0",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "url": "https://shahabahreini.github.io/market-pulse-gnome-extension/",
+  "downloadUrl": "https://github.com/shahabahreini/market-pulse-gnome-extension/releases/latest",
+  "codeRepository": "https://github.com/shahabahreini/market-pulse-gnome-extension",
+  "programmingLanguage": "JavaScript (GJS)",
+  "image": "https://shahabahreini.github.io/market-pulse-gnome-extension/images/icon.svg",
+  "screenshot": [
+    "https://shahabahreini.github.io/market-pulse-gnome-extension/images/card-dark.png",
+    "https://shahabahreini.github.io/market-pulse-gnome-extension/images/card-light.png",
+    "https://shahabahreini.github.io/market-pulse-gnome-extension/images/menu-light.png"
+  ],
+  "featureList": [
+    "Rotating stock and crypto ticker in the GNOME top bar",
+    "Watchlist menu with sparklines",
+    "Charts with 1D, 1M, 6M, 1Y and 5Y ranges and comparison mode",
+    "Intraday TWAP, time-at-price profile, point of control and value area",
+    "Price alerts with quiet hours",
+    "Local portfolio P&L with a privacy toggle",
+    "Free keyless providers: Yahoo Finance, Eastmoney, CoinGecko, Binance"
+  ],
+  "author": { "@type": "Person", "name": "Shahab Bahreini Jangjoo", "url": "https://github.com/shahabahreini" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How do I show stock prices in the GNOME top bar?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Install the Market Pulse extension, click its top-bar indicator, press + and search for a symbol such as AAPL or ^GSPC. The ticker starts rotating through your symbols right away." } },
+    { "@type": "Question", "name": "Does Market Pulse need an API key or an account?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Every quote source (Yahoo Finance, Eastmoney, CoinGecko, Binance) is free and keyless." } },
+    { "@type": "Question", "name": "Which GNOME versions does Market Pulse support?",
+      "acceptedAnswer": { "@type": "Answer", "text": "GNOME Shell 46, 47, 48, 49 and 50." } },
+    { "@type": "Question", "name": "Can Market Pulse track Bitcoin and other cryptocurrencies?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use pairs such as BTC-USD, ETH-USD or SOL-USD, or enable the CoinGecko or Binance providers. Crypto refreshes around the clock." } },
+    { "@type": "Question", "name": "What is TWAP and how is it different from VWAP?",
+      "acceptedAnswer": { "@type": "Answer", "text": "TWAP (time-weighted average price) averages the price over time, so every minute counts equally. VWAP weights by traded volume instead. Market Pulse shows today's TWAP and how far the last price is from it." } },
+    { "@type": "Question", "name": "Is my portfolio data sent anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Holdings, cost basis and P&L are calculated and stored locally in GSettings. Only symbol quote requests go to the data providers." } }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --bg: #0f151b; --panel: #18212a; --line: #2a3743; --fg: #eef3f7; --dim: #9fb0bf;
+    --accent: #5fb08e; --gold: #f2c44d; --blue: #73b8f2;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.6 system-ui, "Cantarell", "Noto Sans", sans-serif;
+  }
+  a { color: var(--blue); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 72px 0 40px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+  header img.icon { width: 72px; height: 72px; }
+  h1 { font-size: 48px; line-height: 1.1; margin: 16px 0 12px; letter-spacing: -0.5px; }
+  .lead { font-size: 19px; color: var(--dim); margin: 0 0 28px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; border: 1px solid var(--line); color: var(--fg); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #0b1410; }
+  .meta { margin-top: 18px; font-size: 14px; color: var(--dim); }
+  .shot { width: 100%; max-width: 380px; justify-self: center; border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  section { padding: 48px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; margin: 0 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--dim); font-size: 15px; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .split img { width: 100%; border-radius: 12px; }
+  dl { margin: 0; }
+  dt { font-weight: 700; margin-top: 12px; }
+  dd { margin: 2px 0 0; color: var(--dim); }
+  .gold { color: var(--gold); } .blue { color: var(--blue); }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: 14px; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--dim); margin: 8px 0 0; }
+  footer { padding: 32px 0 56px; color: var(--dim); font-size: 14px; border-top: 1px solid var(--line); }
+  @media (max-width: 820px) {
+    header, .split { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; }
+    h1 { font-size: 38px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div>
+      <img class="icon" src="images/icon.svg" alt="" width="72" height="72">
+      <h1>Market Pulse</h1>
+      <p class="lead">Stock and crypto quotes in the GNOME Shell top bar, with charts, a live TWAP session profile, price alerts and local portfolio P&amp;L. Free, and no API key needed.</p>
+      <div class="buttons">
+        <a class="btn primary" href="https://extensions.gnome.org/search/?q=Market+Pulse">Get it on extensions.gnome.org</a>
+        <a class="btn" href="https://github.com/shahabahreini/market-pulse-gnome-extension">Source on GitHub</a>
+      </div>
+      <p class="meta">GNOME Shell 46–50 · GPL-3.0-or-later · version 1.2.0</p>
+    </div>
+    <img class="shot" src="images/card-dark.png" width="350" height="573" alt="Market Pulse expanded card: price, intraday chart with TWAP line, range selector, time-at-price profile and key stats">
+  </header>
+
+  <section>
+    <h2>Features</h2>
+    <div class="grid">
+      <div class="card"><h3>Top bar ticker</h3><p>Rotates through your symbols, pauses on hover, can pin one symbol, and colours up and down moves.</p></div>
+      <div class="card"><h3>Watchlist menu</h3><p>Sparklines, change chips, nicknames, several portfolios and offline-aware status.</p></div>
+      <div class="card"><h3>Charts</h3><p>1D to 5Y ranges with a time axis, TWAP and previous-close lines, and a comparison overlay.</p></div>
+      <div class="card"><h3>Session profile</h3><p>Live time-at-price histogram with TWAP, point of control and the 68% value area.</p></div>
+      <div class="card"><h3>Alerts</h3><p>Target-price and percent-move alerts as silent GNOME notifications, with quiet hours.</p></div>
+      <div class="card"><h3>Private by design</h3><p>Holdings and P&amp;L stay on your machine. There is a one-click switch to hide values when screen sharing.</p></div>
+    </div>
+  </section>
+
+  <section class="split">
+    <img src="images/session-profile.png" width="332" height="150" alt="Today section with time-at-price histogram, value area band, POC and TWAP lines">
+    <div>
+      <h2>Where has the price spent its time today?</h2>
+      <dl>
+        <dt>TWAP</dt><dd>Time-weighted average price so far today: every minute counts equally.</dd>
+        <dt class="gold">Point of control</dt><dd>The price level where the market spent the most time.</dd>
+        <dt class="blue">Value area</dt><dd>The narrowest range around the POC holding 68% of the session's time.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="split">
+    <div>
+      <h2>Compare at a glance</h2>
+      <p style="color:var(--dim)">Overlay other symbols from your portfolio as percent change on the same chart.</p>
+    </div>
+    <img src="images/compare.png" width="350" height="320" alt="Chart comparing TQQQ.TO, AAPL and the S&amp;P 500 as percent change">
+  </section>
+
+  <section>
+    <h2>Install</h2>
+    <p>Get it from <a href="https://extensions.gnome.org/search/?q=Market+Pulse">extensions.gnome.org</a>, or install a <a href="https://github.com/shahabahreini/market-pulse-gnome-extension/releases/latest">release zip</a>:</p>
+<pre><code>gnome-extensions install --force market-pulse@shahabahreini.github.com.shell-extension.zip
+# log out and back in, then:
+gnome-extensions enable market-pulse@shahabahreini.github.com</code></pre>
+  </section>
+
+  <section>
+    <h2>FAQ</h2>
+    <details><summary>How do I show stock prices in the GNOME top bar?</summary><p>Install Market Pulse, click its top-bar indicator, press + and search for a symbol such as AAPL or ^GSPC.</p></details>
+    <details><summary>Does it need an API key or an account?</summary><p>No. Yahoo Finance, Eastmoney, CoinGecko and Binance are all used without keys.</p></details>
+    <details><summary>Which GNOME versions are supported?</summary><p>GNOME Shell 46, 47, 48, 49 and 50.</p></details>
+    <details><summary>Can it track Bitcoin and other crypto?</summary><p>Yes: BTC-USD, ETH-USD, SOL-USD and more, refreshed around the clock.</p></details>
+    <details><summary>What is TWAP and how is it different from VWAP?</summary><p>TWAP averages price over time. VWAP weights by traded volume instead.</p></details>
+    <details><summary>Is my portfolio data sent anywhere?</summary><p>No. Holdings, cost basis and P&amp;L are calculated and stored locally.</p></details>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    Market Pulse by <a href="https://github.com/shahabahreini">Shahab Bahreini Jangjoo</a> · <a href="https://github.com/shahabahreini/market-pulse-gnome-extension/blob/main/CHANGELOG.md">Changelog</a> · <a href="llms.txt">llms.txt</a> · Market data is provided by third parties and may be delayed.
+  </div>
+</footer>
+</body>
+</html>

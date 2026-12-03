@@ -1,7 +1,7 @@
 {
   "name": "market-pulse-gnome-extension",
-  "version": "1.1.0",
-  "description": "Market Pulse — live stock & crypto quotes, panel ticker, interactive charts, session alerts, and local portfolio P&L tracking for GNOME Shell.",
+  "version": "1.2.0",
+  "description": "Market Pulse: stock and crypto quotes, charts, TWAP session profile, price alerts and local portfolio P&L for the GNOME Shell top bar.",
   "main": "extension.js",
   "type": "module",
   "scripts": {
@@ -16,21 +16,36 @@
     "status": "make status",
     "pack": "make pack",
     "release": "make release",
-    "build": "make pack"
+    "build": "make pack",
+    "test": "node --test tests/*.test.js"
   },
   "keywords": [
-    "gnome-shell-extension",
-    "gnome",
-    "stocks",
-    "stock-ticker",
-    "crypto",
     "bitcoin",
+    "crypto",
+    "finance",
+    "gjs",
+    "gnome",
+    "gnome-extension",
+    "gnome-shell-extension",
+    "linux",
+    "market-profile",
     "portfolio-tracker",
-    "gjs"
+    "stock-market",
+    "stock-ticker",
+    "stocks",
+    "twap"
   ],
   "author": "Shahab Bahreini Jangjoo",
-  "license": "GPL-3.0-only",
+  "license": "GPL-3.0-or-later",
   "devDependencies": {
     "eslint": "^9.0.0"
+  },
+  "homepage": "https://shahabahreini.github.io/market-pulse-gnome-extension/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shahabahreini/market-pulse-gnome-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shahabahreini/market-pulse-gnome-extension/issues"
   }
 }

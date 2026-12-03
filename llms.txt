@@ -1,32 +1,30 @@
-# Market Pulse — GNOME Shell Extension (llms.txt)
+# Market Pulse
 
-> Market Pulse is a clean-room, production-grade GNOME Shell panel extension for live stock & cryptocurrency quotes, panel ticker cycling, interactive Cairo charts, session-bound price alerts, and local portfolio P&L tracking.
+> Market Pulse is a GNOME Shell extension (GNOME 46–50) that shows live stock and crypto quotes in the top bar. It also has a watchlist menu with sparklines, an expanded chart card with an intraday TWAP and time-at-price profile (POC, 68% value area), price alerts, and local portfolio P&L. It uses free, keyless data providers and stores no data off the machine. License: GPL-3.0-or-later.
 
-## Technical Facts & Capabilities
+- UUID: `market-pulse@shahabahreini.github.com`
+- GSettings schema: `org.gnome.shell.extensions.market-pulse`
+- Current version: 1.2.0
+- Written in GJS (ES modules), St/Clutter, Cairo, libsoup 3 and Libadwaita (preferences)
+- Install: from extensions.gnome.org ("Market Pulse"), with `gnome-extensions install <zip>` from a GitHub release, or `make install` from source
 
-- Extension Name: Market Pulse
-- Extension UUID: market-pulse@shahabahreini.github.com
-- GSettings Schema: org.gnome.shell.extensions.market-pulse
-- Repository: https://github.com/shahabahreini/market-pulse-gnome-extension
-- License: GPL-3.0
-- GNOME Versions: 46, 47, 48, 49, 50
-- Primary Technologies: GJS (ES2022+), Libsoup 3.0, Libadwaita, Cairo 2D graphics
-- Memory Budget: < 15 MB RSS
-- Key Features:
-  - Top-bar ticker cycling (Price, %, Abs, Price + %) with pause-on-hover & right-click pin
-  - Live symbol search dialog for equities, ETFs, indices, and crypto
-  - Custom Cairo sparklines and main chart view with intraday to 5Y timeframes
-  - Multi-provider registry with per-symbol failover (Yahoo Finance, Eastmoney, CoinGecko, Binance)
-  - Currency conversion via Frankfurter / European Central Bank reference rates (`display-currency`)
-  - Chart comparison mode: 2–3 symbols overlaid as normalized percentage series
-  - Session-bound price alerts with silent desktop notifications
-  - Local P&L calculations with instant privacy masking toggle (`hide-private-values`)
-  - GNOME Shell overview search provider, Quick Settings pause toggle, configurable menu shortcut
-  - Detachable always-on-top desktop chart widget
-  - Offline grace: last-good quotes persisted to disk, shown greyed with a timestamp
+## Docs
 
-## Data Provider Notes
+- [README](https://github.com/shahabahreini/market-pulse-gnome-extension/blob/main/README.md): features, installation, session profile, providers, settings reference, FAQ
+- [Full text for LLMs](https://github.com/shahabahreini/market-pulse-gnome-extension/blob/main/llms-full.txt): the README plus architecture notes in one file
+- [CHANGELOG](https://github.com/shahabahreini/market-pulse-gnome-extension/blob/main/CHANGELOG.md)
+- [CONTRIBUTING](https://github.com/shahabahreini/market-pulse-gnome-extension/blob/main/CONTRIBUTING.md): code style and how to test without logging out
+- [AGENTS.md](https://github.com/shahabahreini/market-pulse-gnome-extension/blob/main/AGENTS.md): build, lint, test commands for coding agents
 
-- All quote providers are free and require no API key.
-- Yahoo Finance quotes come from the keyless `v8/finance/chart` endpoint; `v7/finance/quote` requires a cookie/crumb handshake and is not used.
-- Stooq was evaluated and dropped: its CSV endpoints return HTTP 404.
+## Source map
+
+- [extension.js](https://github.com/shahabahreini/market-pulse-gnome-extension/blob/main/extension.js): enable/disable wiring
+- [helpers/tdc.js](https://github.com/shahabahreini/market-pulse-gnome-extension/blob/main/helpers/tdc.js): TWAP, time-at-price profile, POC, value area (pure functions)
+- [components/detailView.js](https://github.com/shahabahreini/market-pulse-gnome-extension/blob/main/components/detailView.js): expanded symbol card
+- [services/providers/](https://github.com/shahabahreini/market-pulse-gnome-extension/tree/main/services/providers): Yahoo Finance, Eastmoney, CoinGecko, Binance adapters
+- [Settings schema](https://github.com/shahabahreini/market-pulse-gnome-extension/blob/main/schemas/org.gnome.shell.extensions.market-pulse.gschema.xml)
+
+## Optional
+
+- [tdc-charts](https://github.com/shahabahreini/tdc-charts): the time-density candle research the session profile is based on
+- [Releases](https://github.com/shahabahreini/market-pulse-gnome-extension/releases)

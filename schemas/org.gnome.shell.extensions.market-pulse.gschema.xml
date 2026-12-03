@@ -108,7 +108,7 @@
     <key name="pause-on-battery" type="b">
       <default>true</default>
       <summary>Pause Polling on Battery</summary>
-      <description>Reduce polling frequency when host device is running on battery power.</description>
+      <description>Pause polling while the device is running on battery power.</description>
     </key>
 
     <key name="alerts-enabled" type="b">

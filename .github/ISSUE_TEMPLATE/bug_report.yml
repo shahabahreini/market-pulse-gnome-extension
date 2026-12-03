@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in Market Pulse doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    id: gnome
+    attributes:
+      label: GNOME Shell version
+      placeholder: output of `gnome-shell --version`
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Market Pulse version
+      placeholder: e.g. 1.2.0 (Preferences → About)
+    validations:
+      required: true
+  - type: input
+    id: symbols
+    attributes:
+      label: Affected symbols and provider
+      placeholder: e.g. TQQQ.TO via Yahoo Finance
+  - type: textarea
+    id: log
+    attributes:
+      label: Shell log
+      description: "`journalctl --user -b -o cat /usr/bin/gnome-shell | grep -i market-pulse`"
+      render: text

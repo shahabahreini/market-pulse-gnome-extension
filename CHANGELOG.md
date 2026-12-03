@@ -1,83 +1,75 @@
-# Changelog — Market Pulse
+# Changelog
 
-All notable changes to the Market Pulse GNOME Shell extension will be documented in this file.
+All notable changes to Market Pulse are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [v1.1.0] - 2026-08-15
-
-### Added
-
-- Implemented Pango markup to colorize price changes in the ticker based on performance and colorblind preferences.
-- Connected settings signals to automatically refresh the display and restart timers upon configuration changes.
-
-### Fixed
-
-- Cleaned up settings listeners on component destruction to prevent memory leaks.
-
-## [1.0.1] — 2026-08-13
-
-### Fixed
-
-- Explicitly disconnect extension-owned GSettings signals during teardown and clean up partial initialization failures.
-- Reduced recoverable Shell-process logging and documented button-only, write-only local clipboard access with no third-party sharing or clipboard shortcuts for GNOME extension review.
-
-## [v1.0.1] - 2026-08-13
+## [1.2.0] - Unreleased
 
 ### Added
 
-- Implemented the initial Market Pulse GNOME Shell extension to support live stock and cryptocurrency tracking.
-- Created a multi-provider architecture supporting Yahoo Finance, Binance, and CoinGecko.
-- Integrated Frankfurter ECB rates to enable automatic currency conversion across all views.
-- Added a detached, always-on-top desktop chart widget for persistent monitoring.
-- Added a GNOME Shell overview search provider to allow quick access to tracked symbols.
-- Implemented light and dark theme switching with system-aware auto-detection.
-- Redesigned the user interface with organic tones, rounded geometry, gradients, and smooth animations.
-- Added a portfolio switcher and per-symbol management actions including pinning, renaming, reordering, and removing.
-- Added onboarding presets to simplify initial setup and symbol discovery.
-- Added support for symbol nicknames to improve top bar readability.
-- Added a quick settings toggle to pause and resume live polling.
-- Added portfolio data export in JSON and CSV formats, and cost basis editing in preferences.
-- Added quote copying functionality in the detail view and a freshness footer.
-- Added `make qc` and `make shexli` Makefile targets to automate compliance checks, metadata validation, process boundary guards, and static analysis.
-- Added a GitHub Actions workflow to automate extension packaging, linting, and releases upon pushing version tags.
-- Enhanced the Makefile with `status`, `reinstall`, `pack`, and `release` targets to automate development workflows.
+- **Today** section in the expanded card: a live time-at-price profile with TWAP, point of control (POC) and a 68% value area, rebuilt from 5-minute bars on every refresh.
+- The 1D chart draws the TWAP and previous-close reference lines.
+- The chart has a time axis, and points are placed by timestamp, so gaps keep their true width.
+- Day range bar showing where the last price sits between the day's low and high.
+- `make test` with unit tests for the session-profile maths, also run in CI.
 
 ### Changed
 
-- Optimized the polling scheduler to use per-symbol, market-aware intervals.
-- Updated the uninstall logic in the Makefile to interact with the `gnome-extensions` CLI for improved stability.
-- Standardized file headers with concise SPDX-compliant comments and updated the ESLint configuration.
+- Redesigned expanded card:
+  - The header shows the name, symbol and exchange, a large price, a change chip and the market-state pill.
+  - The range buttons are now a segmented control, with Compare as a separate toggle.
+  - Stats are laid out as a label/value grid.
+- An open card now refreshes with each poll instead of only when clicked, and the chart no longer replays its animation on refresh.
+- Stats with no data (market cap, P/E, dividend yield, earnings) are hidden instead of shown as "—".
+- The Yahoo provider keeps open, high, low and volume for each bar.
 
 ### Fixed
 
-- Implemented explicit signal tracking and teardown in the extension lifecycle to prevent resource leaks.
-- Updated user-agent headers to prevent API blocking by providers.
-- Implemented debouncing for settings persistence to reduce I/O overhead.
-- Added visibility checks to drawing components to prevent unnecessary repaints.
-- Silenced non-critical console warnings and removed error logging in clipboard helpers to reduce shell log noise.
+- `metadata.json` version name matches the release.
+- The full GPL-3.0 text is restored in `LICENSE`.
 
-## [1.0.0] — 2026-08-13
+## [1.1.0] - 2026-08-15
 
 ### Added
 
-- **Initial Clean-Room Release** for GNOME Shell 46, 47, 48, 49, and 50+.
-- Top panel ticker cycling with customizable display modes (Price + %, Price, %, Abs).
-- Live symbol search modal supporting equities, ETFs, indices, and crypto symbols.
-- Custom Cairo charting canvas supporting 1D, 1M, 6M, 1Y, and 5Y historical view.
-- Sparkline mini-charts in dropdown menu rows.
-- Multi-provider architecture with per-symbol automatic failover (Yahoo Finance, Eastmoney, CoinGecko, Binance) plus Frankfurter ECB rates for currency conversion.
-- Chart comparison mode overlaying up to three symbols as normalized percentage series.
-- GNOME integrations: overview search provider, Quick Settings pause toggle, optional `Super+M` menu shortcut, and a detachable always-on-top chart widget.
-- First-run onboarding dialog offering a demo portfolio.
-- Portfolio JSON import alongside JSON/CSV export.
-- Per-symbol error badges, cached-quote timestamps, and an offline banner.
+- Ticker price changes are coloured by direction, and respect colourblind mode.
+- The ticker refreshes and restarts its timers when related settings change.
 
-- Icon set: a brush-drawn ring with a pulse trace, in full-colour and panel-symbolic variants.
+### Fixed
+
+- Settings listeners are disconnected when components are destroyed.
+
+## [1.0.1] - 2026-08-13
+
+### Fixed
+
+- Extension-owned GSettings signals are disconnected on teardown, and partial initialisation failures are cleaned up.
+- Less recoverable logging in the Shell process.
+- Documented that clipboard access is write-only and button-triggered.
+
+## [1.0.0] - 2026-08-13
+
+### Added
+
+- Top bar ticker with Price, %, Abs and Price + % modes, pause-on-hover, right-click pin and middle-click refresh.
+- Symbol search for equities, ETFs, indices and crypto.
+- Cairo chart with 1D, 1M, 6M, 1Y and 5Y ranges, plus comparison mode for up to three symbols.
+- Sparklines in the menu rows.
+- Providers with per-symbol failover: Yahoo Finance, Eastmoney, CoinGecko and Binance. Currency conversion uses Frankfurter (ECB rates).
+- Price alerts as silent notifications, with quiet hours.
+- Local portfolio P&L, cost basis editing and a hide-values toggle.
+- Multiple portfolios, a portfolio switcher, JSON import, and JSON/CSV export.
+- Per-symbol pin, rename, reorder and remove.
+- Overview search provider, Quick Settings pause toggle, optional `Super+M` shortcut and an always-on-top desktop chart widget.
+- First-run onboarding with preset watchlists.
+- Light and dark themes that follow the system.
+- Offline banner, per-symbol error badges and a freshness footer.
+- Libadwaita preferences with General, Portfolios, Providers, Alerts and About pages.
 
 ### Notes
 
-- **Stooq was evaluated and dropped.** Its documented CSV endpoints answered HTTP 404 on every tested URL and host, so per the project plan's provider-validation rule it does not ship.
-- **Yahoo quotes use `v8/finance/chart`, not `v7/finance/quote`.** The v7 endpoint is gated behind a cookie/crumb handshake and answers HTTP 429 without one; the chart endpoint is keyless and also supplies the sparkline series.
-- Session-bound price alert engine with silent native GNOME notifications and quiet hours.
-- Local portfolio profit and loss (P&L) tracking with privacy masking toggle.
-- Libadwaita preferences window (`Adw.PreferencesWindow`) with 5 dedicated configuration pages.
-- Memory leak-free lifecycle hygiene in `disable()` complying with EGO submission requirements.
+- Stooq was evaluated and dropped because its CSV endpoints return HTTP 404.
+- Yahoo quotes use `v8/finance/chart`. `v7/finance/quote` needs a cookie/crumb handshake.
+
+[1.2.0]: https://github.com/shahabahreini/market-pulse-gnome-extension/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/shahabahreini/market-pulse-gnome-extension/compare/v1.0.1...v1.1.0
+[1.0.1]: https://github.com/shahabahreini/market-pulse-gnome-extension/releases/tag/v1.0.1
