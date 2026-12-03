@@ -2,7 +2,7 @@ UUID = market-pulse@shahabahreini.github.com
 EXT_DIR = $(HOME)/.local/share/gnome-shell/extensions/$(UUID)
 SOURCES = metadata.json extension.js prefs.js stylesheet.css schemas icons services components helpers prefs
 
-.PHONY: all compile-schemas check lint qc shexli install uninstall reinstall status pack release zip lifecycle-test clean
+.PHONY: all compile-schemas check lint test qc shexli install uninstall reinstall status pack release zip lifecycle-test clean
 
 all: qc
 
@@ -22,6 +22,9 @@ check: compile-schemas
 lint:
 	npx eslint .
 
+test:
+	node --test tests/*.test.js
+
 # Official GNOME Shell Extension static analyzer & review rules check
 shexli: pack
 	@echo "Running shexli GNOME Review Guidelines audit on release package..."
@@ -38,7 +41,7 @@ shexli: pack
 	@echo "shexli audit passed: 0 errors, 0 warnings."
 
 # Full Quality Control suite checking code, schemas, process boundaries, and EGO packaging guidelines
-qc: check lint
+qc: check lint test
 	@echo "Validating metadata.json against GNOME guidelines..."
 	@node -e "\
 		const m = require('./metadata.json'); \

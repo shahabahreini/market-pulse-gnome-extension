@@ -120,22 +120,45 @@ export class YahooProvider extends BaseQuoteProvider {
         return t;
     }
 
-    async fetchChartData(symbol, range = '1d', interval = '5m', cancellable = null) {
+    async _fetchChart(symbol, range, interval, cancellable) {
         const path = `/v8/finance/chart/${encodeURIComponent(symbol)}?range=${encodeURIComponent(range)}&interval=${encodeURIComponent(interval)}`;
         const json = await this._getJsonWithFailover(path, cancellable);
-
         const res = json?.chart?.result?.[0];
-        if (!res) return [];
+        if (!res) return null;
 
         const timestamps = res.timestamp || [];
-        const closes = res.indicators?.quote?.[0]?.close || [];
-
-        const points = [];
+        const q = res.indicators?.quote?.[0] ?? {};
+        const bars = [];
         for (let i = 0; i < timestamps.length; i++) {
-            if (closes[i] !== null && closes[i] !== undefined) {
-                points.push({ time: timestamps[i] * 1000, price: closes[i] });
-            }
+            const close = q.close?.[i];
+            if (close === null || close === undefined) continue;
+            bars.push({
+                time: timestamps[i] * 1000,
+                price: close,
+                open: q.open?.[i] ?? null,
+                high: q.high?.[i] ?? null,
+                low: q.low?.[i] ?? null,
+                close,
+                volume: q.volume?.[i] ?? null
+            });
         }
-        return points;
+        return { bars, meta: res.meta ?? {} };
+    }
+
+    async fetchChartData(symbol, range = '1d', interval = '5m', cancellable = null) {
+        const chart = await this._fetchChart(symbol, range, interval, cancellable);
+        return chart?.bars ?? [];
+    }
+
+    async fetchIntraday(symbol, cancellable = null) {
+        const chart = await this._fetchChart(symbol, '1d', '5m', cancellable);
+        if (!chart) return null;
+
+        // Crypto has no regular period; tdc.summarize falls back to the UTC day.
+        const regular = chart.meta.currentTradingPeriod?.regular;
+        const session = regular?.start && regular?.end
+            ? { start: regular.start * 1000, end: regular.end * 1000 }
+            : null;
+        return { bars: chart.bars, session, intervalMs: 5 * 60 * 1000 };
     }
 }

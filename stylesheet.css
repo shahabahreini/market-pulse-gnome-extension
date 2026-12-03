@@ -1,6 +1,5 @@
 /* Market Pulse — extension stylesheet
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Zen & Modern aesthetic with organic tones, tactile borders, and reactive button effects
  */
 
 /* --- Panel Ticker --- */
@@ -211,7 +210,7 @@
     margin: 0 6px;
 }
 
-/* --- Zen Percentage Chips --- */
+/* --- Percentage chips --- */
 
 .market-pulse-pct-chip {
     padding: 2px 8px;
@@ -301,7 +300,7 @@
 /* --- Detail View Card --- */
 
 .market-pulse-detail-view {
-    padding: 14px;
+    padding: 14px 14px 12px;
     spacing: 10px;
     background-color: rgba(0, 0, 0, 0.22);
     border: 1px solid rgba(255, 255, 255, 0.09);
@@ -310,90 +309,164 @@
 }
 
 .market-pulse-detail-header {
-    spacing: 8px;
+    spacing: 4px;
 }
 
 .market-pulse-detail-title {
-    font-weight: 600;
-    font-size: 14px;
-    letter-spacing: 0.1px;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.market-pulse-detail-subtitle {
+    font-size: 11px;
+    opacity: 0.6;
+    margin-top: 1px;
+}
+
+.market-pulse-detail-price-row {
+    spacing: 8px;
+}
+
+.market-pulse-detail-price {
+    font-size: 22px;
+    font-weight: 700;
+    font-feature-settings: "tnum";
 }
 
 .market-pulse-status-badge {
     font-size: 10px;
-    font-weight: 500;
-    padding: 2px 7px;
-    border-radius: 6px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
     background-color: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.10);
-    color: rgba(255, 255, 255, 0.85);
 }
 
 .market-pulse-detail-notice {
     font-size: 11px;
     padding: 5px 10px;
-    border-radius: 6px;
-    background-color: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    opacity: 0.8;
+    border-radius: 8px;
+    background-color: rgba(224, 159, 88, 0.12);
+    border: 1px solid rgba(224, 159, 88, 0.30);
 }
 
 .market-pulse-chart-canvas {
-    margin: 6px 0;
+    margin: 2px 0 0;
 }
 
-/* --- Segmented Timeframe Switcher --- */
+/* --- Range selector --- */
 
-.market-pulse-tf-box {
-    spacing: 3px;
-    margin-top: 4px;
-    padding: 3px;
+.market-pulse-range-row {
+    spacing: 8px;
+}
+
+.market-pulse-segmented {
+    padding: 2px;
+    border-radius: 9px;
     background-color: rgba(0, 0, 0, 0.25);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 9px;
+}
+
+.market-pulse-segment {
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background-color: transparent;
+}
+
+.market-pulse-segment:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.market-pulse-segment.selected {
+    font-weight: 700;
+    background-color: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.20);
+}
+
+.market-pulse-segment:focus {
+    border-color: rgba(120, 176, 255, 0.75);
 }
 
 .market-pulse-tf-btn {
-    padding: 3px 9px;
+    padding: 3px 10px;
     font-size: 11px;
     font-weight: 500;
-    border-radius: 6px;
-    background-color: transparent;
+    border-radius: 9px;
     border: 1px solid transparent;
-    transition-duration: 180ms;
-}
-
-.market-pulse-tf-btn:hover {
-    background-color: rgba(255, 255, 255, 0.09);
-    border-color: rgba(255, 255, 255, 0.11);
-}
-
-.market-pulse-tf-btn:active {
-    background-color: rgba(255, 255, 255, 0.15);
 }
 
 .market-pulse-tf-btn.selected {
-    background-color: rgba(255, 255, 255, 0.18);
-    border-color: rgba(255, 255, 255, 0.22);
-    font-weight: 600;
+    font-weight: 700;
 }
 
-.market-pulse-compare-btn {
-    margin-left: 6px;
+/* --- Sections: today's profile and key stats --- */
+
+.market-pulse-session,
+.market-pulse-stats-section {
+    spacing: 6px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.market-pulse-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    opacity: 0.7;
+}
+
+.market-pulse-section-meta {
+    font-size: 11px;
+    opacity: 0.6;
 }
 
 .market-pulse-stats-grid {
-    spacing: 4px;
-    margin-top: 6px;
+    spacing: 5px;
 }
 
 .market-pulse-stats-row {
-    spacing: 12px;
+    spacing: 16px;
 }
 
 .market-pulse-stat-cell {
+    spacing: 6px;
+}
+
+.market-pulse-stat-label {
     font-size: 11px;
-    opacity: 0.8;
+    opacity: 0.6;
+}
+
+.market-pulse-stat-value {
+    font-size: 11px;
+    font-weight: 600;
+    font-feature-settings: "tnum";
+}
+
+.market-pulse-stat-value.chip-green,
+.market-pulse-stat-value.chip-red,
+.market-pulse-stat-value.chip-blue,
+.market-pulse-stat-value.chip-orange {
+    background-color: transparent;
+    border-width: 0;
+}
+
+.market-pulse-session-poc .market-pulse-stat-label {
+    color: #f2c44d;
+    opacity: 1;
+}
+
+.market-pulse-session-va .market-pulse-stat-label {
+    color: #73b8f2;
+    opacity: 1;
+}
+
+.market-pulse-day-range {
+    spacing: 4px;
+    margin-bottom: 4px;
 }
 
 /* --- Search & Modal Dialogs --- */
@@ -809,7 +882,7 @@
 
 .market-pulse-theme-dark .market-pulse-summary-banner,
 .market-pulse-theme-dark .market-pulse-detail-view,
-.market-pulse-theme-dark .market-pulse-tf-box,
+.market-pulse-theme-dark .market-pulse-segmented,
 .market-pulse-theme-dark .market-pulse-status-badge,
 .market-pulse-theme-dark .market-pulse-detail-notice {
     background-color: rgba(255, 255, 255, 0.07);
@@ -819,7 +892,7 @@
 
 .market-pulse-theme-light .market-pulse-summary-banner,
 .market-pulse-theme-light .market-pulse-detail-view,
-.market-pulse-theme-light .market-pulse-tf-box,
+.market-pulse-theme-light .market-pulse-segmented,
 .market-pulse-theme-light .market-pulse-status-badge,
 .market-pulse-theme-light .market-pulse-detail-notice {
     background-color: #eef3f7;
@@ -985,4 +1058,65 @@
     background-color: rgba(255, 255, 255, 0.03);
     border-color: rgba(255, 255, 255, 0.06);
     box-shadow: none;
+}
+
+.market-pulse-theme-dark .market-pulse-detail-notice {
+    background-color: rgba(224, 159, 88, 0.14);
+    border-color: rgba(224, 159, 88, 0.35);
+    color: #f4dcbf;
+}
+
+.market-pulse-theme-light .market-pulse-detail-notice {
+    background-color: #fbeedd;
+    border-color: #e2b37b;
+    color: #6d4415;
+}
+
+.market-pulse-theme-dark .market-pulse-segment {
+    color: #f4f7fb;
+}
+
+.market-pulse-theme-dark .market-pulse-segment.selected {
+    background-color: #3a5368;
+    border-color: #a5c7de;
+}
+
+.market-pulse-theme-light .market-pulse-segment {
+    color: #17212b;
+}
+
+.market-pulse-theme-light .market-pulse-segment:hover {
+    background-color: #d1e4f1;
+}
+
+.market-pulse-theme-light .market-pulse-segment.selected {
+    background-color: #ffffff;
+    border-color: #aebdca;
+}
+
+.market-pulse-theme-light .market-pulse-session,
+.market-pulse-theme-light .market-pulse-stats-section {
+    border-top-color: rgba(49, 70, 89, 0.16);
+}
+
+.market-pulse-theme-light .market-pulse-stat-value.chip-green,
+.market-pulse-theme-light .market-pulse-stat-value.chip-red {
+    background-color: transparent;
+    border-width: 0;
+}
+
+.market-pulse-theme-light .market-pulse-stat-value.chip-green {
+    color: #176747;
+}
+
+.market-pulse-theme-light .market-pulse-stat-value.chip-red {
+    color: #a33636;
+}
+
+.market-pulse-theme-light .market-pulse-session-poc .market-pulse-stat-label {
+    color: #9a6b00;
+}
+
+.market-pulse-theme-light .market-pulse-session-va .market-pulse-stat-label {
+    color: #2f6f9e;
 }

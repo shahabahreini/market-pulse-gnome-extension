@@ -1,32 +1,31 @@
 /* Market Pulse — chart drawing area
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Zen & Modern aesthetic with organic tones, rounded geometry, and soft gradients
  */
 
 import St from 'gi://St';
 import GObject from 'gi://GObject';
 import Clutter from 'gi://Clutter';
+import GLib from 'gi://GLib';
 import Cairo from 'cairo';
 import { Formatter } from '../helpers/formatter.js';
 
-// Zen calming, organic palette
 const SERIES_COLORS = [
-    [0.38, 0.72, 0.56], // Zen Sage / Eucalyptus
-    [0.40, 0.65, 0.85], // Ocean Slate Blue
-    [0.88, 0.64, 0.38], // Warm Amber
-    [0.72, 0.58, 0.85]  // Muted Lavender
+    [0.38, 0.72, 0.56], // green
+    [0.40, 0.65, 0.85], // blue
+    [0.88, 0.64, 0.38], // amber
+    [0.72, 0.58, 0.85]  // lavender
 ];
 
 const SERIES_COLORS_CB = [
-    [0.38, 0.64, 0.88], // Slate Blue
-    [0.88, 0.62, 0.35], // Warm Amber
-    [0.60, 0.65, 0.70]  // Muted Stone
+    [0.38, 0.64, 0.88], // blue
+    [0.88, 0.62, 0.35], // amber
+    [0.60, 0.65, 0.70]  // grey
 ];
 
-const DOWN_COLOR = [0.88, 0.48, 0.48];     // Soft Warm Terracotta / Rose
-const DOWN_COLOR_CB = [0.88, 0.62, 0.35];  // Calming Amber
+const DOWN_COLOR = [0.88, 0.48, 0.48];     // red
+const DOWN_COLOR_CB = [0.88, 0.62, 0.35];  // amber
 
-const ANIMATION_MS = 320; // Serene, smooth duration
+const ANIMATION_MS = 320;
 
 export const ChartCanvas = GObject.registerClass(
 class ChartCanvas extends St.DrawingArea {
@@ -43,6 +42,7 @@ class ChartCanvas extends St.DrawingArea {
         this._currency = 'USD';
         this._isColorblind = isColorblind;
         this._comparisonMode = false;
+        this._overlays = {};
         this._progress = 1;      // 0→1 reveal used for the ease-out transition
         this._timeline = null;
 
@@ -50,22 +50,37 @@ class ChartCanvas extends St.DrawingArea {
         this.connect('destroy', () => this._stopAnimation());
     }
 
-    /** Single-series price chart. */
-    setData(points, currency = 'USD', label = '') {
+    /**
+     * Single-series price chart. `overlays` may carry `twap` and `prevClose`,
+     * drawn as reference lines; pass them only for the intraday range.
+     */
+    setData(points, currency = 'USD', label = '', overlays = {}, animate = true) {
         this._comparisonMode = false;
         this._currency = currency;
+        this._overlays = overlays ?? {};
         this._series = [{ label, points: Array.isArray(points) ? points : [] }];
-        this._animateIn();
+        this._show(animate);
     }
 
     /** Comparison overlay: each entry is { label, points }. */
-    setComparisonData(seriesList, currency = 'USD') {
+    setComparisonData(seriesList, currency = 'USD', animate = true) {
         this._comparisonMode = true;
         this._currency = currency;
+        this._overlays = {};
         this._series = (seriesList || [])
             .filter(s => Array.isArray(s.points) && s.points.length > 1)
             .slice(0, 4);
-        this._animateIn();
+        this._show(animate);
+    }
+
+    _show(animate) {
+        if (animate) {
+            this._animateIn();
+        } else {
+            this._stopAnimation();
+            this._progress = 1;
+            this.queue_repaint();
+        }
     }
 
     clear() {
@@ -123,6 +138,11 @@ class ChartCanvas extends St.DrawingArea {
         }
     }
 
+    _fg() {
+        const c = this.get_theme_node().get_foreground_color();
+        return [c.red / 255, c.green / 255, c.blue / 255];
+    }
+
     _draw(cr, area) {
         const [width, height] = area.get_surface_size();
 
@@ -137,10 +157,11 @@ class ChartCanvas extends St.DrawingArea {
             return;
         }
 
-        const padLeft = 12;
-        const padRight = 12;
-        const padTop = 20;
-        const padBottom = 22;
+        const fg = this._fg();
+        const padLeft = 6;
+        const padRight = 6;
+        const padTop = 18;
+        const padBottom = 18;
         const chartW = width - padLeft - padRight;
         const chartH = height - padTop - padBottom;
 
@@ -148,23 +169,30 @@ class ChartCanvas extends St.DrawingArea {
             ? series.points.map(p => ((p.price - series.points[0].price) / series.points[0].price) * 100)
             : series.points.map(p => p.price);
 
+        const overlayValues = this._comparisonMode
+            ? []
+            : [this._overlays.twap, this._overlays.prevClose].filter(Number.isFinite);
         const allValues = drawable.flatMap(valuesFor);
-        const minVal = Math.min(...allValues);
-        const maxVal = Math.max(...allValues);
+        const minVal = Math.min(...allValues, ...overlayValues);
+        const maxVal = Math.max(...allValues, ...overlayValues);
         const range = maxVal - minVal || 1;
 
-        this._drawGrid(cr, padLeft, padTop, width - padRight, chartH);
+        // Position by timestamp so feed gaps and overnight breaks keep their width.
+        const allTimes = drawable.flatMap(s => s.points.map(p => p.time));
+        const tMin = Math.min(...allTimes);
+        const tSpan = Math.max(...allTimes) - tMin || 1;
+        const xOf = t => padLeft + ((t - tMin) / tSpan) * chartW;
+        const yOf = v => padTop + chartH - ((v - minVal) / range) * chartH;
+
+        this._drawGrid(cr, padLeft, padTop, width - padRight, chartH, fg);
 
         const palette = this._palette();
-
-        // Enable rounded stroke rendering for organic Zen lines
-        cr.setLineJoin(1); // CAIRO_LINE_JOIN_ROUND
-        cr.setLineCap(1);  // CAIRO_LINE_CAP_ROUND
+        cr.setLineJoin(1); // ROUND
+        cr.setLineCap(1);
 
         drawable.forEach((series, index) => {
             const values = valuesFor(series);
             const visibleCount = Math.max(2, Math.ceil(values.length * this._progress));
-            const stepX = chartW / (values.length - 1);
 
             let color;
             if (this._comparisonMode) {
@@ -176,8 +204,8 @@ class ChartCanvas extends St.DrawingArea {
 
             cr.newPath();
             for (let i = 0; i < visibleCount; i++) {
-                const x = padLeft + i * stepX;
-                const y = padTop + chartH - ((values[i] - minVal) / range) * chartH;
+                const x = xOf(series.points[i].time);
+                const y = yOf(values[i]);
                 if (i === 0) cr.moveTo(x, y);
                 else cr.lineTo(x, y);
             }
@@ -186,23 +214,18 @@ class ChartCanvas extends St.DrawingArea {
             cr.setLineWidth(this._comparisonMode ? 1.6 : 2.0);
             cr.strokePreserve();
 
-            // Soft vertical gradient fill for single series
             if (!this._comparisonMode) {
-                const lastX = padLeft + (visibleCount - 1) * stepX;
-                cr.lineTo(lastX, height - padBottom);
-                cr.lineTo(padLeft, height - padBottom);
+                const lastX = xOf(series.points[visibleCount - 1].time);
+                cr.lineTo(lastX, padTop + chartH);
+                cr.lineTo(xOf(series.points[0].time), padTop + chartH);
                 cr.closePath();
 
-                if (Cairo?.LinearGradient) {
-                    try {
-                        const pat = new Cairo.LinearGradient(0, padTop, 0, height - padBottom);
-                        pat.addColorStopRGBA(0, color[0], color[1], color[2], 0.20);
-                        pat.addColorStopRGBA(1, color[0], color[1], color[2], 0.01);
-                        cr.setSource(pat);
-                    } catch {
-                        cr.setSourceRGBA(color[0], color[1], color[2], 0.10);
-                    }
-                } else {
+                try {
+                    const pat = new Cairo.LinearGradient(0, padTop, 0, padTop + chartH);
+                    pat.addColorStopRGBA(0, color[0], color[1], color[2], 0.20);
+                    pat.addColorStopRGBA(1, color[0], color[1], color[2], 0.01);
+                    cr.setSource(pat);
+                } catch {
                     cr.setSourceRGBA(color[0], color[1], color[2], 0.10);
                 }
                 cr.fill();
@@ -211,14 +234,83 @@ class ChartCanvas extends St.DrawingArea {
             }
         });
 
+        if (!this._comparisonMode)
+            this._drawOverlays(cr, yOf, padLeft, width - padRight, fg);
+
+        this._drawTimeAxis(cr, tMin, tSpan, padLeft, width - padRight, height - 4, fg);
+
         if (this._comparisonMode) {
-            this._drawComparisonLegend(cr, drawable, padLeft, height);
-            this._drawAxisLabel(cr, `${maxVal >= 0 ? '+' : ''}${maxVal.toFixed(1)}%`, padLeft, 13);
-            this._drawAxisLabel(cr, `${minVal >= 0 ? '+' : ''}${minVal.toFixed(1)}%`, padLeft, height - 5);
+            this._drawComparisonLegend(cr, drawable, padLeft, 12);
+            const fmt = v => `${v >= 0 ? '+' : ''}${v.toFixed(1)}%`;
+            this._drawRightLabel(cr, `${fmt(minVal)} … ${fmt(maxVal)}`, width - padRight, 12, fg);
         } else {
-            this._drawAxisLabel(cr, `High: ${Formatter.formatCurrency(maxVal, this._currency)}`, padLeft, 13);
-            this._drawAxisLabel(cr, `Low: ${Formatter.formatCurrency(minVal, this._currency)}`, width - padRight - 90, height - 5);
+            const pts = drawable[0].points;
+            const hi = Formatter.formatCurrency(Math.max(...pts.map(p => p.high ?? p.price)), this._currency);
+            const lo = Formatter.formatCurrency(Math.min(...pts.map(p => p.low ?? p.price)), this._currency);
+            this._drawRightLabel(cr, `H ${hi}  ·  L ${lo}`, width - padRight, 12, fg);
         }
+    }
+
+    _drawOverlays(cr, yOf, x0, x1, fg) {
+        const { twap, prevClose } = this._overlays;
+
+        if (Number.isFinite(prevClose)) {
+            cr.setSourceRGBA(...fg, 0.30);
+            cr.setLineWidth(1);
+            cr.setDash([1, 3], 0);
+            cr.moveTo(x0, yOf(prevClose));
+            cr.lineTo(x1, yOf(prevClose));
+            cr.stroke();
+        }
+
+        if (Number.isFinite(twap)) {
+            const y = yOf(twap);
+            cr.setSourceRGBA(...fg, 0.75);
+            cr.setLineWidth(1.2);
+            cr.setDash([4, 3], 0);
+            cr.moveTo(x0, y);
+            cr.lineTo(x1, y);
+            cr.stroke();
+            cr.setDash([], 0);
+
+            cr.setFontSize(8);
+            cr.moveTo(x0 + 2, y - 3);
+            cr.showText('TWAP');
+            cr.newPath();
+        }
+        cr.setDash([], 0);
+    }
+
+    _drawTimeAxis(cr, tMin, tSpan, x0, x1, y, fg) {
+        // GLib rather than Date so labels follow the same zone as the top-bar clock.
+        const day = 86400000;
+        let fmt;
+        if (tSpan <= 2 * day)
+            fmt = '%H:%M';
+        else if (tSpan <= 400 * day)
+            fmt = '%b %e';
+        else
+            fmt = '%b %Y';
+
+        cr.setFontSize(9);
+        cr.setSourceRGBA(...fg, 0.5);
+        [0, 0.5, 1].forEach(f => {
+            const secs = Math.round((tMin + tSpan * f) / 1000);
+            const text = GLib.DateTime.new_from_unix_local(secs)?.format(fmt)?.trim() ?? '';
+            const w = cr.textExtents(text).width;
+            cr.moveTo(x0 + (x1 - x0) * f - w * f, y);
+            cr.showText(text);
+        });
+        cr.newPath();
+    }
+
+    _drawRightLabel(cr, text, xRight, y, fg) {
+        cr.setFontSize(9);
+        cr.setSourceRGBA(...fg, 0.65);
+        const w = cr.textExtents(text).width;
+        cr.moveTo(xRight - w, y);
+        cr.showText(text);
+        cr.newPath();
     }
 
     _drawPlaceholder(cr, width, height) {
@@ -236,8 +328,8 @@ class ChartCanvas extends St.DrawingArea {
         cr.newPath();
     }
 
-    _drawGrid(cr, x0, y0, x1, chartH) {
-        cr.setSourceRGBA(0.8, 0.8, 0.85, 0.06);
+    _drawGrid(cr, x0, y0, x1, chartH, fg) {
+        cr.setSourceRGBA(...fg, 0.07);
         cr.setLineWidth(1);
         for (let i = 0; i <= 2; i++) {
             const y = y0 + (chartH / 2) * i;
@@ -247,10 +339,9 @@ class ChartCanvas extends St.DrawingArea {
         }
     }
 
-    _drawComparisonLegend(cr, drawable, padLeft, height) {
+    _drawComparisonLegend(cr, drawable, padLeft, y) {
         const palette = this._palette();
         let x = padLeft;
-        const y = height - 6;
 
         cr.setFontSize(9);
         drawable.forEach((series, index) => {
@@ -265,13 +356,5 @@ class ChartCanvas extends St.DrawingArea {
 
             x += 9 + (series.label || '').length * 5.5 + 10;
         });
-    }
-
-    _drawAxisLabel(cr, text, x, y) {
-        cr.setSourceRGBA(0.8, 0.8, 0.85, 0.75);
-        cr.setFontSize(10);
-        cr.moveTo(x, y);
-        cr.showText(text);
-        cr.newPath();
     }
 });

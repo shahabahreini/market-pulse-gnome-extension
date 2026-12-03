@@ -23,6 +23,9 @@ jobs:
       - name: ESLint (zero warnings)
         run: npx eslint . --max-warnings 0
 
+      - name: Unit tests
+        run: node --test tests/*.test.js
+
       - name: Install GLib tooling
         run: sudo apt-get update && sudo apt-get install -y libglib2.0-dev-bin
 

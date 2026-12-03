@@ -70,6 +70,11 @@ export class BaseQuoteProvider {
         return [];
     }
 
+    // { bars, session, intervalMs } for today's 5-minute bars, or null.
+    async fetchIntraday(_symbol, _cancellable = null) {
+        return null;
+    }
+
     async _httpGetText(url, headers = {}, cancellable = null) {
         try {
             const uri = GLib.Uri.parse(url, GLib.UriFlags.NONE);

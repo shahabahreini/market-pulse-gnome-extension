@@ -226,7 +226,11 @@ export class StocksMenu {
         this._renderOfflineBanner();
 
         // Rows only exist while the menu is open.
-        if (this._menu?.isOpen) this.renderSymbolList();
+        if (this._menu?.isOpen) {
+            this.renderSymbolList();
+            if (this._selectedSymbol && this._detailView?.currentSymbol === this._selectedSymbol)
+                this._detailView.updateQuote(quotesMap[this._selectedSymbol]);
+        }
     }
 
     /** Offline banner over cached data. */
