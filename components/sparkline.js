@@ -1,6 +1,5 @@
 /* Market Pulse — menu row sparkline
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Zen & Modern aesthetic with organic tones, rounded geometry, and soft gradients
  */
 
 import St from 'gi://St';
@@ -73,7 +72,6 @@ class Sparkline extends St.DrawingArea {
             else cr.lineTo(x, y);
         }
 
-        // Zen color selection
         let color;
         if (this._isUp) {
             color = this._isColorblind ? [0.38, 0.64, 0.88] : [0.38, 0.72, 0.56];

@@ -1,6 +1,5 @@
 /* Market Pulse — panel indicator
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Zen & Modern aesthetic with gentle text transition and clean layout
  */
 
 import St from 'gi://St';

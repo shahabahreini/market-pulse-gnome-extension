@@ -1,6 +1,5 @@
 /* Market Pulse — symbol search dialog
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Zen & Modern aesthetic with dynamic suggestions and clean responsive layout
  */
 
 import St from 'gi://St';
